@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f6b3a">
+<title>CropGuard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <h1>CropGuard</h1>
+    <label class="lang"><span data-i18n="lang_label">Language</span>
+      <select id="lang" aria-label="Language / Lugha">
+        <option value="en">English</option>
+        <option value="sw">Kiswahili</option>
+      </select>
+    </label>
+  </div>
+  <p class="tag" data-i18n="tag"></p>
+</header>
+
+<div id="demo-banner" class="banner" data-i18n-html="demo_banner" hidden></div>
+
+<div class="caution" role="note" id="caution-bar" data-i18n="caution"></div>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-diagnose" aria-selected="true" aria-controls="panel-diagnose" data-i18n="tab_diagnose"></button>
+  <button role="tab" id="tab-ask" aria-selected="false" aria-controls="panel-ask" data-i18n="tab_ask"></button>
+  <button role="tab" id="tab-library" aria-selected="false" aria-controls="panel-library" data-i18n="tab_library"></button>
+  <button role="tab" id="tab-about" aria-selected="false" aria-controls="panel-about" data-i18n="tab_about"></button>
+</nav>
+
+<main>
+  <section id="panel-diagnose" role="tabpanel" aria-labelledby="tab-diagnose">
+    <form id="form" novalidate>
+      <h2 data-i18n="h_crop"></h2>
+      <div id="crops" class="crops" role="radiogroup" aria-label="Crop"></div>
+
+      <h2 data-i18n="h_photo"></h2>
+      <p class="hint" data-i18n="hint_photo"></p>
+      <div class="photo-buttons">
+        <label class="btn secondary" for="cam" data-i18n="btn_cam"></label>
+        <label class="btn secondary" for="gal" data-i18n="btn_gal"></label>
+      </div>
+      <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+      <input id="gal" type="file" accept="image/*" hidden>
+      <div id="preview-wrap" hidden>
+        <img id="preview" alt="">
+        <p id="file-name" class="hint"></p>
+      </div>
+
+      <p class="privacy" data-i18n="privacy"></p>
+
+      <button id="go" class="btn primary" type="submit" disabled data-i18n="btn_identify"></button>
+    </form>
+
+    <div id="error" class="error" role="alert" hidden></div>
+    <div id="loading" class="loading" role="status" hidden data-i18n="loading_identify"></div>
+    <article id="result" class="result" hidden aria-live="polite"></article>
+  </section>
+
+  <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+    <h2 data-i18n="h_ask"></h2>
+    <p class="hint" data-i18n-html="hint_ask"></p>
+    <form id="ask-form" novalidate>
+      <label for="q" class="sr" data-i18n="h_ask"></label>
+      <textarea id="q" rows="3" maxlength="500" data-i18n-placeholder="q_placeholder"></textarea>
+      <div id="examples" class="chips"></div>
+      <button id="ask-go" class="btn primary" type="submit" disabled data-i18n="btn_ask"></button>
+    </form>
+    <div id="ask-error" class="error" role="alert" hidden></div>
+    <div id="ask-loading" class="loading" role="status" hidden data-i18n="loading_ask"></div>
+    <article id="ask-result" class="result" hidden aria-live="polite"></article>
+  </section>
+
+  <section id="panel-library" role="tabpanel" aria-labelledby="tab-library" hidden>
+    <h2 data-i18n="h_library"></h2>
+    <p class="hint" data-i18n="hint_library"></p>
+    <div id="library"></div>
+  </section>
+
+  <section id="panel-about" role="tabpanel" aria-labelledby="tab-about" hidden>
+    <h2 data-i18n="h_about"></h2>
+    <p data-i18n-html="about_p1"></p>
+    <ul>
+      <li data-i18n-html="about_li1"></li>
+      <li data-i18n-html="about_li2"></li>
+      <li data-i18n-html="about_li3"></li>
+    </ul>
+    <p data-i18n="about_p2"></p>
+    <p id="about-disclaimer" class="disclaimer"></p>
+    <h2 data-i18n="h_sources"></h2>
+    <p class="hint" data-i18n="hint_sources"></p>
+    <ul id="source-list"></ul>
+  </section>
+</main>
+
+<footer data-i18n="footer"></footer>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

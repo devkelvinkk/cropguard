@@ -1,0 +1,196 @@
+{
+  "version": "0.1-seed",
+  "note": "SEED KNOWLEDGE BASE. Only entries with status 'sourced' contain treatment text, and that text is limited to what the cited source states. Entries with status 'pending_sourcing' have NO treatment advice yet and must be completed from KALRO / extension / PCPB-registered-product sources and reviewed by an agricultural expert before real use. 'look_hint' text is indicative, is used only to guide the AI prompt and the reference library, and also needs expert review. Optional 'name_sw' holds a verified Kiswahili name; add only names confirmed by an extension officer.",
+  "crops": {
+    "maize": {
+      "name": "Maize"
+    },
+    "tomato": {
+      "name": "Tomato"
+    }
+  },
+  "conditions": [
+    {
+      "id": "maize_fall_armyworm",
+      "crop": "maize",
+      "type": "pest",
+      "name": "Fall armyworm",
+      "look_hint": "Caterpillars on or in the whorl; ragged feeding holes and windowing on leaves; sawdust-like droppings in the whorl.",
+      "status": "sourced",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [
+          "icipe has developed microbial biopesticides from insect-infecting microorganisms. Two commercial products, Mazao Achieve (ICIPE 78) and Mazao Tickoff (ICIPE 7), were found effective against immature fall armyworm, and the manufacturer was extending their labels to cover this pest. Before use, confirm with an agro-dealer or extension officer that a product is currently registered and labelled for fall armyworm, and follow the label."
+        ],
+        "chemical": []
+      },
+      "sources": [
+        {
+          "title": "icipe: New arsenals for fall armyworm control",
+          "url": "https://www.icipe.org/news/new-arsenals-fall-armyworm-control"
+        }
+      ],
+      "name_sw": "Viwavi jeshi vamizi"
+    },
+    {
+      "id": "maize_lethal_necrosis",
+      "crop": "maize",
+      "type": "disease",
+      "name": "Maize lethal necrosis",
+      "look_hint": "Yellowing that starts at the leaf edges and midrib, progressing to drying of leaves; stunting; dead heart in young plants.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "maize_northern_leaf_blight",
+      "crop": "maize",
+      "type": "disease",
+      "name": "Northern leaf blight",
+      "look_hint": "Long, cigar-shaped grey-green to tan lesions on leaves.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "maize_gray_leaf_spot",
+      "crop": "maize",
+      "type": "disease",
+      "name": "Gray leaf spot",
+      "look_hint": "Narrow rectangular grey to tan lesions running between the leaf veins.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "maize_common_rust",
+      "crop": "maize",
+      "type": "disease",
+      "name": "Common rust",
+      "look_hint": "Small, raised, reddish-brown pustules scattered on both leaf surfaces.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "maize_healthy",
+      "crop": "maize",
+      "type": "healthy",
+      "name": "Healthy maize leaf",
+      "look_hint": "Even green colour with no lesions, holes or pests.",
+      "status": "sourced",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "tomato_tuta_absoluta",
+      "crop": "tomato",
+      "type": "pest",
+      "name": "Tomato leaf miner (Tuta absoluta)",
+      "look_hint": "Winding mines or blotches inside leaves; tunnelled fruit; small caterpillars inside the leaf.",
+      "status": "sourced",
+      "treatments": {
+        "cultural": [],
+        "botanical": [
+          "In a greenhouse study, a neem (Azadirachta indica) biopesticide significantly reduced Tuta absoluta populations compared with untreated plants. Fruit damage was above 90% on untreated plants, compared with 30.0% at 20 ml per 20 L, 23.4% at 40 ml per 20 L and 20.0% at 60 ml per 20 L; the 40 and 60 ml doses worked better than 20 ml. This is a single greenhouse study and field results may differ. Follow the product label and ask an extension officer before use."
+        ],
+        "biological": [],
+        "chemical": [
+          "In the same study the synthetic insecticide Coragen gave the lowest pest populations overall. Use only products registered for tomato in Kenya, follow the label and observe the pre-harvest interval, and ask an extension officer first."
+        ]
+      },
+      "sources": [
+        {
+          "title": "RUFORUM (2018): Efficacy of neem biopesticide against tomato leaf miner (Tuta absoluta) in greenhouse conditions",
+          "url": "https://repository.ruforum.org/node/38783"
+        }
+      ]
+    },
+    {
+      "id": "tomato_early_blight",
+      "crop": "tomato",
+      "type": "disease",
+      "name": "Early blight",
+      "look_hint": "Dark brown spots with concentric rings on older leaves, often with a yellow halo.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "tomato_late_blight",
+      "crop": "tomato",
+      "type": "disease",
+      "name": "Late blight",
+      "look_hint": "Large, water-soaked, greasy-looking patches on leaves and stems that turn brown; white fuzzy growth in humid conditions.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "tomato_bacterial_wilt",
+      "crop": "tomato",
+      "type": "disease",
+      "name": "Bacterial wilt",
+      "look_hint": "Sudden wilting of plants while leaves are still green; plants do not recover at night.",
+      "status": "pending_sourcing",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    },
+    {
+      "id": "tomato_healthy",
+      "crop": "tomato",
+      "type": "healthy",
+      "name": "Healthy tomato leaf",
+      "look_hint": "Even green colour with no lesions, mines or pests.",
+      "status": "sourced",
+      "treatments": {
+        "cultural": [],
+        "botanical": [],
+        "biological": [],
+        "chemical": []
+      },
+      "sources": []
+    }
+  ]
+}
