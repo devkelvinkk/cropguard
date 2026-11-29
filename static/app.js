@@ -319,12 +319,21 @@
   $("ask-form").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var q = $("q").value.trim(); if (q.length < 3) return;
+    askQuestion(q);
+  });
+  // After a good answer the box is emptied, ready for the next question; the question
+  // asked is shown above its answer. If something fails, the text stays so it can be resent.
+  function askQuestion(q) {
     askError(""); $("ask-result").hidden = true; $("ask-loading").hidden = false; $("ask-go").disabled = true;
     api("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q }) })
-      .then(parse).then(function (r) { state.lastAsk = r; renderAnswer(r, true); })
+      .then(parse).then(function (r) {
+        state.lastAsk = r; state.lastQ = q;
+        if ($("q").value.trim() === q) $("q").value = "";
+        renderAnswer(r, true);
+      })
       .catch(function (err) { askError(err.message === "Failed to fetch" ? T("err_net_ask") : err.message); })
       .then(function () { $("ask-loading").hidden = true; askRefresh(); });
-  });
+  }
 
   function askHead(o) {
     return { answered: ["identified", T("badge_answered")], passages_only: ["possible_verify", T("badge_passages")],
@@ -336,6 +345,7 @@
     var box = $("ask-result"); box.textContent = "";
     var h = askHead(r.outcome);
     box.appendChild(el("span", { "class": "badge " + h[0], text: h[1] }));
+    if (state.lastQ) box.appendChild(el("p", { "class": "asked" }, [el("span", { "class": "asked-label", text: T("you_asked") }), el("span", { text: state.lastQ })]));
     if (r.demo) box.appendChild(el("p", { "class": "notice", text: T("demo_ask") }));
     if (r.outcome === "ai_knowledge") box.appendChild(el("p", { "class": "notice", text: T("ai_notice") }));
     box.appendChild(el("p", { "class": "caution-box", text: r.caution || T("caution") }));
@@ -361,6 +371,13 @@
       box.appendChild(d);
     }
     box.appendChild(el("p", { "class": "disclaimer", text: r.disclaimer }));
+    var again = el("button", { type: "button", "class": "btn secondary ask-again", text: T("ask_another") });
+    again.addEventListener("click", function () {
+      $("q").value = ""; askRefresh();
+      $("ask-form").scrollIntoView({ behavior: "smooth", block: "center" });
+      $("q").focus({ preventScroll: true });
+    });
+    box.appendChild(again);
     box.hidden = false;
     if (scroll) box.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -395,7 +412,7 @@
     $("form").dispatchEvent(new Event("submit", { cancelable: true }));
   }
   function reask() {
-    if ($("q").value.trim().length >= 3) $("ask-form").dispatchEvent(new Event("submit", { cancelable: true }));
+    if (state.lastQ) askQuestion(state.lastQ);
   }
 
   document.addEventListener("click", function (e) { if (state.closeCrops && !$("crops").contains(e.target)) state.closeCrops(false); });
