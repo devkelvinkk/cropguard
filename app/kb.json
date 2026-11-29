@@ -1,196 +1,736 @@
 {
-  "version": "0.1-seed",
-  "note": "SEED KNOWLEDGE BASE. Only entries with status 'sourced' contain treatment text, and that text is limited to what the cited source states. Entries with status 'pending_sourcing' have NO treatment advice yet and must be completed from KALRO / extension / PCPB-registered-product sources and reviewed by an agricultural expert before real use. 'look_hint' text is indicative, is used only to guide the AI prompt and the reference library, and also needs expert review. Optional 'name_sw' holds a verified Kiswahili name; add only names confirmed by an extension officer.",
-  "crops": {
-    "maize": {
-      "name": "Maize"
-    },
-    "tomato": {
-      "name": "Tomato"
-    }
+ "version": "0.1-seed",
+ "note": "SEED KNOWLEDGE BASE. Only entries with status 'sourced' contain treatment text, and that text is limited to what the cited source states. Entries with status 'pending_sourcing' have NO treatment advice yet and must be completed from KALRO / extension / PCPB-registered-product sources and reviewed by an agricultural expert before real use. 'look_hint' text is indicative, is used only to guide the AI prompt and the reference library, and also needs expert review. Optional 'name_sw' holds a verified Kiswahili name; add only names confirmed by an extension officer. Crops beans, potato, kale, cabbage, cassava, sorghum and banana were added in November 2026 with indicative look_hint text only and no treatment advice; crop name_sw values are common names that also need review.",
+ "crops": {
+  "maize": {
+   "name": "Maize",
+   "name_sw": "Mahindi"
   },
-  "conditions": [
+  "tomato": {
+   "name": "Tomato",
+   "name_sw": "Nyanya"
+  },
+  "beans": {
+   "name": "Beans",
+   "name_sw": "Maharagwe"
+  },
+  "potato": {
+   "name": "Irish potato",
+   "name_sw": "Viazi"
+  },
+  "kale": {
+   "name": "Kale (sukuma wiki)",
+   "name_sw": "Sukuma wiki"
+  },
+  "cabbage": {
+   "name": "Cabbage",
+   "name_sw": "Kabichi"
+  },
+  "cassava": {
+   "name": "Cassava",
+   "name_sw": "Muhogo"
+  },
+  "sorghum": {
+   "name": "Sorghum",
+   "name_sw": "Mtama"
+  },
+  "banana": {
+   "name": "Banana",
+   "name_sw": "Ndizi"
+  }
+ },
+ "conditions": [
+  {
+   "id": "maize_fall_armyworm",
+   "crop": "maize",
+   "type": "pest",
+   "name": "Fall armyworm",
+   "look_hint": "Caterpillars on or in the whorl; ragged feeding holes and windowing on leaves; sawdust-like droppings in the whorl.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [
+     "icipe has developed microbial biopesticides from insect-infecting microorganisms. Two commercial products, Mazao Achieve (ICIPE 78) and Mazao Tickoff (ICIPE 7), were found effective against immature fall armyworm, and the manufacturer was extending their labels to cover this pest. Before use, confirm with an agro-dealer or extension officer that a product is currently registered and labelled for fall armyworm, and follow the label."
+    ],
+    "chemical": []
+   },
+   "sources": [
     {
-      "id": "maize_fall_armyworm",
-      "crop": "maize",
-      "type": "pest",
-      "name": "Fall armyworm",
-      "look_hint": "Caterpillars on or in the whorl; ragged feeding holes and windowing on leaves; sawdust-like droppings in the whorl.",
-      "status": "sourced",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [
-          "icipe has developed microbial biopesticides from insect-infecting microorganisms. Two commercial products, Mazao Achieve (ICIPE 78) and Mazao Tickoff (ICIPE 7), were found effective against immature fall armyworm, and the manufacturer was extending their labels to cover this pest. Before use, confirm with an agro-dealer or extension officer that a product is currently registered and labelled for fall armyworm, and follow the label."
-        ],
-        "chemical": []
-      },
-      "sources": [
-        {
-          "title": "icipe: New arsenals for fall armyworm control",
-          "url": "https://www.icipe.org/news/new-arsenals-fall-armyworm-control"
-        }
-      ],
-      "name_sw": "Viwavi jeshi vamizi"
-    },
-    {
-      "id": "maize_lethal_necrosis",
-      "crop": "maize",
-      "type": "disease",
-      "name": "Maize lethal necrosis",
-      "look_hint": "Yellowing that starts at the leaf edges and midrib, progressing to drying of leaves; stunting; dead heart in young plants.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "maize_northern_leaf_blight",
-      "crop": "maize",
-      "type": "disease",
-      "name": "Northern leaf blight",
-      "look_hint": "Long, cigar-shaped grey-green to tan lesions on leaves.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "maize_gray_leaf_spot",
-      "crop": "maize",
-      "type": "disease",
-      "name": "Gray leaf spot",
-      "look_hint": "Narrow rectangular grey to tan lesions running between the leaf veins.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "maize_common_rust",
-      "crop": "maize",
-      "type": "disease",
-      "name": "Common rust",
-      "look_hint": "Small, raised, reddish-brown pustules scattered on both leaf surfaces.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "maize_healthy",
-      "crop": "maize",
-      "type": "healthy",
-      "name": "Healthy maize leaf",
-      "look_hint": "Even green colour with no lesions, holes or pests.",
-      "status": "sourced",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "tomato_tuta_absoluta",
-      "crop": "tomato",
-      "type": "pest",
-      "name": "Tomato leaf miner (Tuta absoluta)",
-      "look_hint": "Winding mines or blotches inside leaves; tunnelled fruit; small caterpillars inside the leaf.",
-      "status": "sourced",
-      "treatments": {
-        "cultural": [],
-        "botanical": [
-          "In a greenhouse study, a neem (Azadirachta indica) biopesticide significantly reduced Tuta absoluta populations compared with untreated plants. Fruit damage was above 90% on untreated plants, compared with 30.0% at 20 ml per 20 L, 23.4% at 40 ml per 20 L and 20.0% at 60 ml per 20 L; the 40 and 60 ml doses worked better than 20 ml. This is a single greenhouse study and field results may differ. Follow the product label and ask an extension officer before use."
-        ],
-        "biological": [],
-        "chemical": [
-          "In the same study the synthetic insecticide Coragen gave the lowest pest populations overall. Use only products registered for tomato in Kenya, follow the label and observe the pre-harvest interval, and ask an extension officer first."
-        ]
-      },
-      "sources": [
-        {
-          "title": "RUFORUM (2018): Efficacy of neem biopesticide against tomato leaf miner (Tuta absoluta) in greenhouse conditions",
-          "url": "https://repository.ruforum.org/node/38783"
-        }
-      ]
-    },
-    {
-      "id": "tomato_early_blight",
-      "crop": "tomato",
-      "type": "disease",
-      "name": "Early blight",
-      "look_hint": "Dark brown spots with concentric rings on older leaves, often with a yellow halo.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "tomato_late_blight",
-      "crop": "tomato",
-      "type": "disease",
-      "name": "Late blight",
-      "look_hint": "Large, water-soaked, greasy-looking patches on leaves and stems that turn brown; white fuzzy growth in humid conditions.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "tomato_bacterial_wilt",
-      "crop": "tomato",
-      "type": "disease",
-      "name": "Bacterial wilt",
-      "look_hint": "Sudden wilting of plants while leaves are still green; plants do not recover at night.",
-      "status": "pending_sourcing",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
-    },
-    {
-      "id": "tomato_healthy",
-      "crop": "tomato",
-      "type": "healthy",
-      "name": "Healthy tomato leaf",
-      "look_hint": "Even green colour with no lesions, mines or pests.",
-      "status": "sourced",
-      "treatments": {
-        "cultural": [],
-        "botanical": [],
-        "biological": [],
-        "chemical": []
-      },
-      "sources": []
+     "title": "icipe: New arsenals for fall armyworm control",
+     "url": "https://www.icipe.org/news/new-arsenals-fall-armyworm-control"
     }
-  ]
+   ],
+   "name_sw": "Viwavi jeshi vamizi"
+  },
+  {
+   "id": "maize_lethal_necrosis",
+   "crop": "maize",
+   "type": "disease",
+   "name": "Maize lethal necrosis",
+   "look_hint": "Yellowing that starts at the leaf edges and midrib, progressing to drying of leaves; stunting; dead heart in young plants.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "maize_northern_leaf_blight",
+   "crop": "maize",
+   "type": "disease",
+   "name": "Northern leaf blight",
+   "look_hint": "Long, cigar-shaped grey-green to tan lesions on leaves.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "maize_gray_leaf_spot",
+   "crop": "maize",
+   "type": "disease",
+   "name": "Gray leaf spot",
+   "look_hint": "Narrow rectangular grey to tan lesions running between the leaf veins.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "maize_common_rust",
+   "crop": "maize",
+   "type": "disease",
+   "name": "Common rust",
+   "look_hint": "Small, raised, reddish-brown pustules scattered on both leaf surfaces.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "maize_healthy",
+   "crop": "maize",
+   "type": "healthy",
+   "name": "Healthy maize leaf",
+   "look_hint": "Even green colour with no lesions, holes or pests.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "tomato_tuta_absoluta",
+   "crop": "tomato",
+   "type": "pest",
+   "name": "Tomato leaf miner (Tuta absoluta)",
+   "look_hint": "Winding mines or blotches inside leaves; tunnelled fruit; small caterpillars inside the leaf.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [
+     "In a greenhouse study, a neem (Azadirachta indica) biopesticide significantly reduced Tuta absoluta populations compared with untreated plants. Fruit damage was above 90% on untreated plants, compared with 30.0% at 20 ml per 20 L, 23.4% at 40 ml per 20 L and 20.0% at 60 ml per 20 L; the 40 and 60 ml doses worked better than 20 ml. This is a single greenhouse study and field results may differ. Follow the product label and ask an extension officer before use."
+    ],
+    "biological": [],
+    "chemical": [
+     "In the same study the synthetic insecticide Coragen gave the lowest pest populations overall. Use only products registered for tomato in Kenya, follow the label and observe the pre-harvest interval, and ask an extension officer first."
+    ]
+   },
+   "sources": [
+    {
+     "title": "RUFORUM (2018): Efficacy of neem biopesticide against tomato leaf miner (Tuta absoluta) in greenhouse conditions",
+     "url": "https://repository.ruforum.org/node/38783"
+    }
+   ]
+  },
+  {
+   "id": "tomato_early_blight",
+   "crop": "tomato",
+   "type": "disease",
+   "name": "Early blight",
+   "look_hint": "Dark brown spots with concentric rings on older leaves, often with a yellow halo.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "tomato_late_blight",
+   "crop": "tomato",
+   "type": "disease",
+   "name": "Late blight",
+   "look_hint": "Large, water-soaked, greasy-looking patches on leaves and stems that turn brown; white fuzzy growth in humid conditions.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "tomato_bacterial_wilt",
+   "crop": "tomato",
+   "type": "disease",
+   "name": "Bacterial wilt",
+   "look_hint": "Sudden wilting of plants while leaves are still green; plants do not recover at night.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "tomato_healthy",
+   "crop": "tomato",
+   "type": "healthy",
+   "name": "Healthy tomato leaf",
+   "look_hint": "Even green colour with no lesions, mines or pests.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "beans_rust",
+   "crop": "beans",
+   "type": "disease",
+   "name": "Bean rust",
+   "look_hint": "Small reddish-brown powdery pustules, mostly on the underside of leaves, often with a yellow halo; leaves may yellow and drop.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "beans_angular_leaf_spot",
+   "crop": "beans",
+   "type": "disease",
+   "name": "Angular leaf spot",
+   "look_hint": "Grey to brown leaf spots with straight, angular edges limited by the leaf veins; spots may join and leaves turn yellow.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "beans_anthracnose",
+   "crop": "beans",
+   "type": "disease",
+   "name": "Bean anthracnose",
+   "look_hint": "Dark brick-red to black streaks along veins on the underside of leaves; sunken dark spots with reddish edges on pods.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "beans_bean_fly",
+   "crop": "beans",
+   "type": "pest",
+   "name": "Bean stem maggot (bean fly)",
+   "look_hint": "Young plants wilt and yellow; the stem base is swollen or cracked, with small maggots or brown pupae inside.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "beans_aphids",
+   "crop": "beans",
+   "type": "pest",
+   "name": "Bean aphids",
+   "look_hint": "Clusters of small black or dark green soft-bodied insects on young shoots, flowers and under leaves; curled leaves and sticky honeydew.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "beans_healthy",
+   "crop": "beans",
+   "type": "healthy",
+   "name": "Healthy bean leaf",
+   "look_hint": "Even green trifoliate leaves with no spots, pustules, holes or insects.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "potato_late_blight",
+   "crop": "potato",
+   "type": "disease",
+   "name": "Potato late blight",
+   "look_hint": "Large dark brown to black water-soaked patches on leaves, often starting at the edges, with white mould on the underside in damp weather.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "potato_early_blight",
+   "crop": "potato",
+   "type": "disease",
+   "name": "Potato early blight",
+   "look_hint": "Dark brown spots with concentric rings (target pattern), often with a yellow halo, starting on older lower leaves.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "potato_bacterial_wilt",
+   "crop": "potato",
+   "type": "disease",
+   "name": "Potato bacterial wilt",
+   "look_hint": "Sudden wilting of leaves and stems while still green, first in the heat of the day; cut stems may ooze a milky liquid.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "potato_healthy",
+   "crop": "potato",
+   "type": "healthy",
+   "name": "Healthy potato leaf",
+   "look_hint": "Even green compound leaves with no spots, wilting or insects.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "kale_black_rot",
+   "crop": "kale",
+   "type": "disease",
+   "name": "Black rot",
+   "look_hint": "Yellow V-shaped patches starting at the leaf edge with the point towards the midrib; veins inside the patch turn dark brown or black.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "kale_downy_mildew",
+   "crop": "kale",
+   "type": "disease",
+   "name": "Downy mildew",
+   "look_hint": "Yellow angular patches on the upper leaf surface with grey-white fluffy growth on the underside.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "kale_aphids",
+   "crop": "kale",
+   "type": "pest",
+   "name": "Cabbage aphids",
+   "look_hint": "Dense colonies of small grey-green insects covered in a waxy powder, under leaves and on young growth; leaves curl and yellow.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "kale_diamondback_moth",
+   "crop": "kale",
+   "type": "pest",
+   "name": "Diamondback moth",
+   "look_hint": "Small pale green caterpillars that wriggle when touched; leaves with small holes and 'windows' where only the thin outer layer remains.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "kale_healthy",
+   "crop": "kale",
+   "type": "healthy",
+   "name": "Healthy kale leaf",
+   "look_hint": "Even green or blue-green leaves with no patches, holes or insects.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cabbage_black_rot",
+   "crop": "cabbage",
+   "type": "disease",
+   "name": "Black rot",
+   "look_hint": "Yellow V-shaped patches starting at the leaf edge with the point towards the midrib; veins inside the patch turn dark.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cabbage_alternaria_leaf_spot",
+   "crop": "cabbage",
+   "type": "disease",
+   "name": "Alternaria leaf spot",
+   "look_hint": "Round brown to black spots with concentric rings on outer leaves, sometimes with a yellow halo.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cabbage_diamondback_moth",
+   "crop": "cabbage",
+   "type": "pest",
+   "name": "Diamondback moth",
+   "look_hint": "Small pale green caterpillars that wriggle when touched; small holes and 'windows' in leaves and damage at the growing point.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cabbage_aphids",
+   "crop": "cabbage",
+   "type": "pest",
+   "name": "Cabbage aphids",
+   "look_hint": "Dense colonies of grey-green insects covered in a waxy powder under leaves; leaves curl and yellow.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cabbage_healthy",
+   "crop": "cabbage",
+   "type": "healthy",
+   "name": "Healthy cabbage leaf",
+   "look_hint": "Firm, even green leaves with no spots, holes or insects.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cassava_mosaic",
+   "crop": "cassava",
+   "type": "disease",
+   "name": "Cassava mosaic disease",
+   "look_hint": "Leaves with a yellow and green mosaic pattern, distorted, twisted or reduced in size.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cassava_brown_streak",
+   "crop": "cassava",
+   "type": "disease",
+   "name": "Cassava brown streak disease",
+   "look_hint": "Yellow blotches or feathery yellowing along the secondary veins of older leaves; brown streaks may appear on green stems.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cassava_green_mite",
+   "crop": "cassava",
+   "type": "pest",
+   "name": "Cassava green mite",
+   "look_hint": "Tiny pale yellow speckles on young leaves; leaves become small, mottled and deformed, and the shoot tip may look like a 'candle stick'.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cassava_mealybug",
+   "crop": "cassava",
+   "type": "pest",
+   "name": "Cassava mealybug",
+   "look_hint": "White, waxy cottony insects on shoot tips and under leaves; shoot tips bunched and stunted.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "cassava_healthy",
+   "crop": "cassava",
+   "type": "healthy",
+   "name": "Healthy cassava leaf",
+   "look_hint": "Even green, hand-shaped leaves with no mottling, distortion or insects.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "sorghum_anthracnose",
+   "crop": "sorghum",
+   "type": "disease",
+   "name": "Sorghum anthracnose",
+   "look_hint": "Small round to oval spots with straw-coloured centres and reddish, purple or tan borders on leaves; tiny black dots may appear in the centres.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "sorghum_leaf_blight",
+   "crop": "sorghum",
+   "type": "disease",
+   "name": "Sorghum leaf blight",
+   "look_hint": "Long elliptical grey-green to tan lesions with reddish or purple edges, several centimetres long, starting on lower leaves.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "sorghum_stem_borer",
+   "crop": "sorghum",
+   "type": "pest",
+   "name": "Stem borer",
+   "look_hint": "Rows of small holes in leaves ('shot holes'), dead central shoot (dead heart) in young plants, and tunnels or caterpillars inside stems.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "sorghum_healthy",
+   "crop": "sorghum",
+   "type": "healthy",
+   "name": "Healthy sorghum leaf",
+   "look_hint": "Even green leaves with no lesions, holes or insects.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "banana_xanthomonas_wilt",
+   "crop": "banana",
+   "type": "disease",
+   "name": "Banana Xanthomonas wilt",
+   "look_hint": "Leaves yellow and wilt; male bud shrivels; cut fruit shows yellow-brown stains and the cut stem oozes yellow liquid.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "banana_fusarium_wilt",
+   "crop": "banana",
+   "type": "disease",
+   "name": "Fusarium wilt (Panama disease)",
+   "look_hint": "Older leaves turn yellow from the edges and collapse around the pseudostem; the pseudostem base may split, with reddish-brown streaks inside.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "banana_black_sigatoka",
+   "crop": "banana",
+   "type": "disease",
+   "name": "Black Sigatoka",
+   "look_hint": "Small dark brown to black streaks on leaves that widen into spots with grey centres; large areas of leaf die.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "banana_weevil",
+   "crop": "banana",
+   "type": "pest",
+   "name": "Banana weevil",
+   "look_hint": "Plants weak or toppling; tunnels in the corm at the base; black adult weevils hiding near the base.",
+   "status": "pending_sourcing",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  },
+  {
+   "id": "banana_healthy",
+   "crop": "banana",
+   "type": "healthy",
+   "name": "Healthy banana leaf",
+   "look_hint": "Large even green leaves with no streaks, spots or yellowing.",
+   "status": "sourced",
+   "treatments": {
+    "cultural": [],
+    "botanical": [],
+    "biological": [],
+    "chemical": []
+   },
+   "sources": []
+  }
+ ]
 }

@@ -2,7 +2,7 @@
 
 > **AI can make mistakes.** CropGuard only gives a farmer a first look at what may be wrong. Before applying any pest or disease control, talk to a crop pathologist, an agriculturalist or an agrovet. This caution is shown at the top of every screen and on every result and answer.
 
-A farmer picks a crop (maize or tomato), photographs an affected leaf or a pest, and gets:
+A farmer picks a crop from a dropdown (maize, tomato, beans, Irish potato, kale, cabbage, cassava, sorghum or banana), photographs an affected leaf or a pest, and gets:
 
 1. a likely identification from the **Gemini API** (restricted to a fixed list of supported conditions),
 2. an honest outcome: **Identified**, **Possible – verify**, or **Could not identify**,
@@ -29,14 +29,14 @@ Open <http://localhost:8000>. To try it on your phone, run `uvicorn app.main:app
 **Without `GEMINI_API_KEY` the app runs in DEMO mode**: a yellow banner is shown and results are fake. This lets you test the screens, but nothing it says is a real identification.
 
 ### Getting a Gemini key
-Create a key in Google AI Studio and put it in the `GEMINI_API_KEY` environment variable. Never put the key in the web page code or commit it to Git. Model names change over time, so check Google's current list and set `GEMINI_MODEL` (the code defaults to `gemini-2.5-flash`, which may be retired or renamed by the time you read this). Check the data-handling terms of the key type you use before collecting real farmers' photos, and record the model name and date with your results.
+Create a key in Google AI Studio and put it in the `GEMINI_API_KEY` environment variable. Never put the key in the web page code or commit it to Git. Model names change over time, so check Google's current list and set `GEMINI_MODEL` (the code defaults to `gemini-3.8-flash`; `gemini-2.5-flash` was retired for new users in November 2026, and names keep changing). Check the data-handling terms of the key type you use before collecting real farmers' photos, and record the model name and date with your results.
 
 ## Settings (environment variables)
 
 | Variable | Default | Meaning |
 |---|---|---|
 | `GEMINI_API_KEY` | none | Enables live mode. Missing = demo mode. |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Model used for identification. |
+| `GEMINI_MODEL` | `gemini-3.8-flash` | Model used for identification. |
 | `CROPGUARD_MIN_CONFIDENCE` | `high` | Lowest model confidence still shown as "Identified". Tune on your validation images. |
 | `CROPGUARD_RUNS` | `1` | Ask the model N times; if answers disagree the result drops to "Possible – verify". |
 | `CROPGUARD_RATE_PER_MIN` | `12` | Requests allowed per IP per minute. |

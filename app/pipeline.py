@@ -122,7 +122,7 @@ def build_prompt(kb, crop, lang="en"):
 
 
 def model_name():
-    return os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    return os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
 
 
 def live_mode():
@@ -147,6 +147,7 @@ def gemini_json(parts: list, schema: dict, system: str = SYSTEM):
         raise ServiceError("The AI service took too long to respond. Please try again.")
     except httpx.HTTPError:
         raise ServiceError("Could not reach the AI service. Check your internet connection and try again.")
+    if r.status_code >= 400: print("GEMINI ERROR", r.status_code, r.text[:500], flush=True)
     if r.status_code == 429:
         raise ServiceError("The AI service is busy right now. Please try again in a minute.")
     if r.status_code in (400, 401, 403):

@@ -27,8 +27,24 @@ def test_health_reports_demo_mode(client):
 
 def test_kb_endpoint_lists_conditions(client):
     kb = client.get("/api/kb").json()
-    assert set(kb["crops"]) == {"maize", "tomato"} and kb["disclaimer"]
+    assert set(kb["crops"]) == {"maize", "tomato", "beans", "potato", "kale", "cabbage", "cassava", "sorghum", "banana"} and kb["disclaimer"]
     assert any(c["id"] == "tomato_tuta_absoluta" for c in kb["conditions"])
+
+
+def test_every_crop_has_conditions_and_unsourced_entries_carry_no_advice(client):
+    kb = client.get("/api/kb").json()
+    for crop in kb["crops"]:
+        conds = [c for c in kb["conditions"] if c["crop"] == crop]
+        assert any(c["type"] == "healthy" for c in conds) and len(conds) >= 3
+    for c in kb["conditions"]:
+        if c["status"] == "pending_sourcing":
+            assert not any(c["treatments"].values()), c["id"]
+
+
+def test_identify_demo_works_for_new_crops(client):
+    for crop in ("beans", "potato", "kale", "cabbage", "cassava", "sorghum", "banana"):
+        r = client.post("/api/identify", data={"crop": crop}, files={"image": ("leaf.png", png(), "image/png")})
+        assert r.status_code == 200 and r.json()["crop"] == crop
 
 
 def test_identify_demo_ok(client):

@@ -1,7 +1,8 @@
 // Offline support: the page and the disease library work without internet.
 // Photo identification always needs internet and is never cached.
-var CACHE = "cropguard-v3";
-var SHELL = ["/", "/index.html", "/style.css", "/app.js", "/i18n.js"];
+var CACHE = "cropguard-v5";
+var SHELL = ["/", "/index.html", "/style.css", "/app.js", "/i18n.js",
+  "/fonts/atkinson-hyperlegible-latin-400-normal.woff2", "/fonts/atkinson-hyperlegible-latin-700-normal.woff2"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }));

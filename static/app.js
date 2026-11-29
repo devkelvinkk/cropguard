@@ -73,21 +73,39 @@
   }
 
   function cropName(id, kb) {
-    var k = { maize: "crop_maize", tomato: "crop_tomato" }[id];
-    if (state.lang === "sw" && k) return T(k);
-    return (kb && kb.crops[id] && kb.crops[id].name) || id;
+    var c = kb && kb.crops[id];
+    if (state.lang === "sw" && c && c.name_sw) return c.name_sw;
+    return (c && c.name) || id;
   }
   function condName(c) { return (state.lang === "sw" && c.name_sw) ? c.name_sw : c.name; }
   function typeLabel(t) { return t === "healthy" ? T("type_healthy") : t === "pest" ? T("type_pest") : T("type_disease"); }
 
+  var ICONS = {
+    maize: '<svg class="crop-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c5 0 7.5 6 7.5 13.5S24.5 33 20 33s-7.5-8-7.5-15.5S15 4 20 4z" fill="#f3b61f" stroke="#b07c00" stroke-width="1.2"/><path d="M15 12h10M14 17h12M14.5 22h11M16 27h8M20 5v27" stroke="#b07c00" stroke-width="1" opacity=".55"/><path d="M20 36c-6-2-10-8-10-17 4 4 7 9 10 17zM20 36c6-2 10-8 10-17-4 4-7 9-10 17z" fill="#3f8f4f"/></svg>',
+    tomato: '<svg class="crop-icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="13" fill="#d8402f"/><path d="M13 16c2-2 4-3 7-3" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".45" fill="none"/><path d="M20 10l2.5 3.5 4-1.5-2 3.5 4 1-5 1-3.5 2-3.5-2-5-1 4-1-2-3.5 4 1.5z" fill="#3f8f4f"/><path d="M20 11V5.5" stroke="#3f8f4f" stroke-width="2.2" stroke-linecap="round"/></svg>'
+  };
+  ICONS.other = '<svg class="crop-icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 35C20 21 26 10 35 5c2 14-3 26-15 30z" fill="#3f8f4f"/><path d="M20 35C18 26 12 19 5 16c-1 10 5 17 15 19z" fill="#7cb86a"/></svg>';
+  function iconFor(id) { return ICONS[id] || ICONS.other; }
+
+  // Crop picker: a dropdown, so the list can grow without crowding the screen.
   function renderCrops(kb) {
     var box = $("crops"); box.textContent = "";
-    Object.keys(kb.crops).forEach(function (id) {
-      var input = el("input", { type: "radio", name: "crop", value: id });
-      if (state.crop === id) input.checked = true;
-      input.addEventListener("change", function () { state.crop = id; refresh(); });
-      box.appendChild(el("label", {}, [input, el("span", { text: cropName(id, kb) })]));
-    });
+    var icon = el("span", { "class": "crop-pick-icon", "aria-hidden": "true" });
+    var sel = el("select", { id: "crop-select", "aria-label": T("h_crop") });
+    sel.appendChild(el("option", { value: "", text: T("crop_placeholder") }));
+    Object.keys(kb.crops)
+      .sort(function (a, b) { return cropName(a, kb).localeCompare(cropName(b, kb)); })
+      .forEach(function (id) {
+        var o = el("option", { value: id, text: cropName(id, kb) });
+        if (state.crop === id) o.selected = true;
+        sel.appendChild(o);
+      });
+    function paint() {
+      icon.innerHTML = state.crop ? iconFor(state.crop) : "";
+      box.classList.toggle("chosen", !!state.crop);
+    }
+    sel.addEventListener("change", function () { state.crop = sel.value || null; paint(); refresh(); });
+    box.appendChild(icon); box.appendChild(sel); paint();
   }
 
   var CATS = [["cultural", "cat_cultural"], ["botanical", "cat_botanical"], ["biological", "cat_biological"], ["chemical", "cat_chemical"]];
@@ -97,7 +115,7 @@
     CATS.forEach(function (c) {
       var items = (treat && treat[c[0]]) || [];
       if (!items.length) return;
-      var b = el("div", { "class": "advice-block" }, [el("h4", { text: T(c[1]) })]);
+      var b = el("div", { "class": "advice-block " + c[0] }, [el("h4", { text: T(c[1]) })]);
       var ul = el("ul");
       items.forEach(function (t, i) { ul.appendChild(el("li", { text: texts ? texts[n] : t })); n++; });
       b.appendChild(ul); out.push(b);
@@ -123,7 +141,7 @@
     var lib = $("library"); lib.textContent = "";
     lib.appendChild(el("p", { "class": "caution-box", text: kb.caution || T("caution") }));
     Object.keys(kb.crops).forEach(function (cid) {
-      lib.appendChild(el("h2", { text: cropName(cid, kb) }));
+      var hh = el("h2"); hh.innerHTML = iconFor(cid); hh.appendChild(document.createTextNode(cropName(cid, kb))); lib.appendChild(hh);
       kb.conditions.filter(function (c) { return c.crop === cid && c.type !== "healthy"; }).forEach(function (c) {
         var sum = el("summary", { text: condName(c) }, [el("span", { "class": "pill " + c.type, text: typeLabel(c.type) })]);
         var d = el("details", { id: "lib-" + c.id }, [sum]);
@@ -170,6 +188,7 @@
     $("preview").src = URL.createObjectURL(f);
     $("file-name").textContent = f.name + " (" + Math.round(f.size / 1024) + " KB)";
     $("preview-wrap").hidden = false;
+    $("viewfinder").classList.add("has-photo");
     refresh();
   }
   $("cam").addEventListener("change", onFile);
@@ -200,7 +219,11 @@
 
     if (r.condition) {
       box.appendChild(el("h3", { text: condName(r.condition) }));
-      box.appendChild(el("p", { "class": "meta", text: typeLabel(r.condition.type) + " · " + T("ai_conf") + ": " + T("conf_" + r.confidence) }));
+      box.appendChild(el("p", { "class": "meta", text: typeLabel(r.condition.type) }));
+      var lvl = { low: 1, medium: 2, high: 3 }[r.confidence] || 0;
+      box.appendChild(el("div", { "class": "conf", "data-level": String(lvl) }, [
+        el("span", { "class": "bars", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]),
+        el("span", { text: T("ai_conf") + ": " + T("conf_" + r.confidence) })]));
     } else {
       box.appendChild(el("h3", { text: T("no_match") }));
     }
