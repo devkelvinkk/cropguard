@@ -1,5 +1,6 @@
 """CropGuard web API.  Run:  uvicorn app.main:app --reload"""
 import os
+import sys
 import time
 from collections import defaultdict, deque
 from pathlib import Path
@@ -8,6 +9,31 @@ from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.concurrency import run_in_threadpool
+
+
+
+def _load_env_file(path: Path) -> None:
+    """Read KEY=value lines from a local .env file into the environment.
+
+    Lets the app find GEMINI_API_KEY and GEMINI_MODEL however it is started
+    (any terminal, or VS Code's Run button). Values already set in the
+    terminal win. The .env file is listed in .gitignore, so it is never pushed.
+    Skipped while the automated tests run, so they always start in demo mode.
+    """
+    if "pytest" in sys.modules or not path.is_file():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip().removeprefix("export ").strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+_load_env_file(Path(__file__).resolve().parent.parent / ".env")
 
 from . import ask as askmod
 from . import i18n, pipeline, translate

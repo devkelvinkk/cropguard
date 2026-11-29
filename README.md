@@ -28,6 +28,16 @@ Open <http://localhost:8000>. To try it on your phone, run `uvicorn app.main:app
 
 **Without `GEMINI_API_KEY` the app runs in DEMO mode**: a yellow banner is shown and results are fake. This lets you test the screens, but nothing it says is a real identification.
 
+### Keeping the key in a `.env` file (recommended)
+Create a file called `.env` in the project folder (next to `requirements.txt`) containing:
+
+```
+GEMINI_API_KEY=your-key
+GEMINI_MODEL=gemini-3.5-flash
+```
+
+The app reads it whenever it starts, from any terminal or from VS Code's Run button. Values already set in the terminal take priority. `.env` is listed in `.gitignore`, so it is never pushed to GitHub.
+
 ### Getting a Gemini key
 Create a key in Google AI Studio and put it in the `GEMINI_API_KEY` environment variable. Never put the key in the web page code or commit it to Git. Model names change over time, so check Google's current list and set `GEMINI_MODEL` (the code defaults to `gemini-3.8-flash`; `gemini-2.5-flash` was retired for new users in November 2026, and names keep changing). Check the data-handling terms of the key type you use before collecting real farmers' photos, and record the model name and date with your results.
 
